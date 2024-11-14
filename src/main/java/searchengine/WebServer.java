@@ -27,7 +27,7 @@ public class WebServer {
       List<String> lines = Files.readAllLines(Paths.get(filename));
       var lastIndex = lines.size();
       for (var i = lines.size() - 1; i >= 0; --i) {
-        if (lines.get(i).startsWith("*PAGE")) {
+        if (lines.get(i).startsWith("*PAGE") && lines.size() > 2) {
           pages.add(lines.subList(i, lastIndex));
           lastIndex = i;
         }
@@ -68,6 +68,8 @@ public class WebServer {
     for (var page : pages) {
       if (page.contains(searchTerm)) {
         result.add(page);
+      } else {
+        System.out.println("No web page contains the query word.");
       }
     }
     return result;

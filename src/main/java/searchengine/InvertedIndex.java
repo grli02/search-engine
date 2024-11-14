@@ -1,4 +1,4 @@
 package searchengine;
-public class Webby {
+public class InvertedIndex {
     
 }
