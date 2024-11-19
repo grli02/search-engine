@@ -68,11 +68,13 @@ public class WebServer {
     for (var page : pages) {
       if (page.contains(searchTerm)) {
         result.add(page);
-      } else {
-        System.out.println("No web page contains the query word.");
-      }
+      } 
+    }
+    if (result.size() == 0) {
+      System.out.println("No web page contains the query word.");
     }
     return result;
+    
   }
 
   byte[] getFile(String filename) {
