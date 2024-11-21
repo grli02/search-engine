@@ -1,6 +1,6 @@
 package searchengine;
 
-import java.io.FileNotFoundException;
+//import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.nio.charset.Charset;
@@ -8,8 +8,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+//import java.util.Collections;
+//import java.util.List;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -18,25 +18,12 @@ public class WebServer {
   static final int BACKLOG = 0;
   static final Charset CHARSET = StandardCharsets.UTF_8;
 
-  List<List<String>> pages = new ArrayList<>();
+  QueryHandler pages;
   HttpServer server;
 
   WebServer(int port, String filename) throws IOException {
-    try {
-      List<String> lines = Files.readAllLines(Paths.get(filename));
-      var lastIndex = lines.size();
-      for (var i = lines.size() - 1; i >= 0; --i) {
-        if (lines.get(i).startsWith("*PAGE")) {
-          if(lastIndex-i > 2) {
-            pages.add(lines.subList(i, lastIndex));
-          }
-          lastIndex = i;
-        }
-      }
-    } catch (FileNotFoundException e) {
-      e.printStackTrace();
-    }
-    Collections.reverse(pages);
+    this.pages = new QueryHandler(filename);
+
     server = HttpServer.create(new InetSocketAddress(port), BACKLOG);
     server.createContext("/", io -> respond(io, 200, "text/html", getFile("web/index.html")));
     server.createContext("/search", io -> search(io));
@@ -56,26 +43,12 @@ public class WebServer {
   void search(HttpExchange io) {
     var searchTerm = io.getRequestURI().getRawQuery().split("=")[1];
     var response = new ArrayList<String>();
-    for (var page : search(searchTerm)) {
+    for (var page : pages.search(searchTerm)) {
       response.add(String.format("{\"url\": \"%s\", \"title\": \"%s\"}",
         page.get(0).substring(6), page.get(1)));
     }
     var bytes = response.toString().getBytes(CHARSET);
     respond(io, 200, "application/json", bytes);
-  }
-
-  List<List<String>> search(String searchTerm) {
-    var result = new ArrayList<List<String>>();
-    for (var page : pages) {
-      if (page.contains(searchTerm)) {
-        result.add(page);
-      } 
-    }
-    if (result.size() == 0) {
-      System.out.println("No web page contains the query word.");
-    }
-    return result;
-    
   }
 
   byte[] getFile(String filename) {
@@ -98,5 +71,4 @@ public class WebServer {
       io.close();
     }
   }
-
 }
