@@ -48,7 +48,7 @@ public class QueryHandler {
         }
     }
 
-    public List<String> search(String searchTerm) {
+    public List<String> listOfResults(String searchTerm) {
         List<String> result = new ArrayList<>();
 
         if(invertedIndex.containsKey(searchTerm)){
@@ -61,6 +61,8 @@ public class QueryHandler {
 
         return result;
     }  
+
+    
 
     /* private void createPages(String filename) throws IOException {
         try {
@@ -92,4 +94,5 @@ public class QueryHandler {
         }
         return result;
     } */
+
 }

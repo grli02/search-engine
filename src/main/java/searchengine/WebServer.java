@@ -8,6 +8,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.List;
 //import java.util.Collections;
 //import java.util.List;
 
@@ -41,14 +42,14 @@ public class WebServer {
   }
   
   public void search(HttpExchange io) {
-    var searchTerm = io.getRequestURI().getRawQuery().split("=")[1];
-    var response = new ArrayList<String>();
-    for (var page : pages.search(searchTerm)) {
+    String searchTerm = io.getRequestURI().getRawQuery().split("=")[1];
+    List<String> response = new ArrayList<String>();
+    for (String page : pages.listOfResults(searchTerm)) {
       String[] result = page.split("\\*");
       response.add(String.format("{\"url\": \"%s\", \"title\": \"%s\"}",
         result[0], result[1]));
     }
-    var bytes = response.toString().getBytes(CHARSET);
+    byte[] bytes = response.toString().getBytes(CHARSET);
     respond(io, 200, "application/json", bytes);
   }
 
