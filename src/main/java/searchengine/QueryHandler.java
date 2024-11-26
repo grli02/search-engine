@@ -30,9 +30,15 @@ public class QueryHandler {
         for (String line : lines) {
 
             if (line.startsWith("*PAGE")) {
-                currentPage = line.substring(6).trim();
-                currentTitle = lines.get(i + 1);
+                if(lines.get(i+1).startsWith("*PAGE") || lines.get(i+2).startsWith("*PAGE")){
+                    currentPage = null;
+                    currentTitle = null;
 
+                }else{
+                    currentPage = line.substring(6).trim();
+                    currentTitle = lines.get(i + 1);
+                }
+                
             } else if (currentPage != null) {
 
                 String[] words = line.toLowerCase().split("\\s");
