@@ -8,8 +8,10 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
-//import java.util.Collections;
+import java.util.Collections;
 //import java.util.List;
 
 import com.sun.net.httpserver.HttpExchange;
@@ -43,6 +45,7 @@ public class WebServer {
   
   public void search(HttpExchange io) {
     String searchTerm = io.getRequestURI().getRawQuery().split("=")[1];
+
     List<String> response = new ArrayList<String>();
     for (String page : pages.listOfResults(searchTerm)) {
       String[] result = page.split("\\*");
@@ -52,6 +55,19 @@ public class WebServer {
     byte[] bytes = response.toString().getBytes(CHARSET);
     respond(io, 200, "application/json", bytes);
   }
+
+  /*public void formatSearchTerm(String searchTerm) {
+    String[] searchTermList = searchTerm.split("\\s");
+
+    List<List<String>> totalResults = new ArrayList<>();
+    for (String subQuery : searchTermList) {
+      totalResults.add(pages.listOfResults(subQuery));
+    }
+    HashSet<String> intersection = new HashSet<>();
+    for (List<String> result : totalResults) {
+      intersection = intersection(result, result);
+    }
+  }*/
 
   public byte[] getFile(String filename) {
     try {

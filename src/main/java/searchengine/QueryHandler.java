@@ -15,12 +15,11 @@ public class QueryHandler {
     private Map<String, List<String>> invertedIndex;
 
     public QueryHandler(String filename) throws IOException {
-        // createPages(filename);
-        this.invertedIndex = new HashMap<>();
-        invertedIndex(filename);
+        InvertedIndex invertedIndex = new InvertedIndex(filename);
+        this.invertedIndex = invertedIndex.getInvertedIndex();
     }
 
-    private void invertedIndex(String filename) throws IOException {
+    /*private void createInvertedIndex(String filename) throws IOException {
 
         List<String> lines = Files.readAllLines(Paths.get(filename));
         String currentPage = null;
@@ -34,7 +33,7 @@ public class QueryHandler {
                     currentPage = null;
                     currentTitle = null;
 
-                }else{
+                } else { 
                     currentPage = line.substring(6).trim();
                     currentTitle = lines.get(i + 1);
                 }
@@ -57,19 +56,15 @@ public class QueryHandler {
 
             i++;
         }
-    }
+    }*/
 
     public List<String> listOfResults(String searchTerm) {
         List<String> result = new ArrayList<>();
 
+
         if (invertedIndex.containsKey(searchTerm)) {
             result = invertedIndex.get(searchTerm);
         }
-
-        if (result == null) {
-            System.out.println("No web page contains the query word.");
-        }
-
         return result;
     }
 
