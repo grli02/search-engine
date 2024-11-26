@@ -11,17 +11,17 @@ import java.util.List;
 import java.util.Map;
 
 public class QueryHandler {
-    //private List<List<String>> pages = new ArrayList<>();
-    private Map<String, List<String>> invertedIndex; 
+    // private List<List<String>> pages = new ArrayList<>();
+    private Map<String, List<String>> invertedIndex;
 
     public QueryHandler(String filename) throws IOException {
-        //createPages(filename);
+        // createPages(filename);
         this.invertedIndex = new HashMap<>();
         invertedIndex(filename);
     }
 
-    private void invertedIndex(String filename) throws IOException{
-        
+    private void invertedIndex(String filename) throws IOException {
+
         List<String> lines = Files.readAllLines(Paths.get(filename));
         String currentPage = null;
         String currentTitle = null;
@@ -31,27 +31,31 @@ public class QueryHandler {
 
             if (line.startsWith("*PAGE")) {
                 currentPage = line.substring(6).trim();
-                currentTitle = lines.get(i+1);
+                currentTitle = lines.get(i + 1);
 
             } else if (currentPage != null) {
 
-                invertedIndex.putIfAbsent(line, new ArrayList<String>());
+                String[] words = line.toLowerCase().split("\\s");
 
-                List<String> docList = invertedIndex.get(line);
+                for (String word : words) {
+                    invertedIndex.putIfAbsent(word, new ArrayList<String>());
 
-                if (!docList.contains(currentPage)) {
-                    docList.add(currentPage+"*"+currentTitle);
+                    List<String> docList = invertedIndex.get(word);
+
+                    if (!docList.contains(currentPage)) {
+                        docList.add(currentPage + "*" + currentTitle);
+                    }
                 }
+
+                i++;
             }
-    
-            i++;
         }
     }
 
     public List<String> listOfResults(String searchTerm) {
         List<String> result = new ArrayList<>();
 
-        if(invertedIndex.containsKey(searchTerm)){
+        if (invertedIndex.containsKey(searchTerm)) {
             result = invertedIndex.get(searchTerm);
         }
 
@@ -60,27 +64,27 @@ public class QueryHandler {
         }
 
         return result;
-    }  
+    }
 
-    
-
-    /* private void createPages(String filename) throws IOException {
-        try {
-            List<String> lines = Files.readAllLines(Paths.get(filename));
-            var lastIndex = lines.size();
-            for (var i = lines.size() - 1; i >= 0; --i) {
-                if (lines.get(i).startsWith("*PAGE")) {
-                    if (lastIndex - i > 2) {
-                        pages.add(lines.subList(i, lastIndex));
-                    }
-                    lastIndex = i;
-                }
-            }
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-        }
-        Collections.reverse(pages);
-    } */
+    /*
+     * private void createPages(String filename) throws IOException {
+     * try {
+     * List<String> lines = Files.readAllLines(Paths.get(filename));
+     * var lastIndex = lines.size();
+     * for (var i = lines.size() - 1; i >= 0; --i) {
+     * if (lines.get(i).startsWith("*PAGE")) {
+     * if (lastIndex - i > 2) {
+     * pages.add(lines.subList(i, lastIndex));
+     * }
+     * lastIndex = i;
+     * }
+     * }
+     * } catch (FileNotFoundException e) {
+     * e.printStackTrace();
+     * }
+     * Collections.reverse(pages);
+     * }
+     */
 
     /*  List<List<String>> search(String searchTerm) {
         var result = new ArrayList<List<String>>();
