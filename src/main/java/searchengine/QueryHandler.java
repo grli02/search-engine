@@ -43,7 +43,7 @@ public class QueryHandler {
                     
                     List<String> docList = invertedIndex.get(word);
 
-                    if (!docList.contains(currentPage)) {
+                    if (!docList.contains(currentPage+"*"+currentTitle)) {
                         docList.add(currentPage + "*" + currentTitle);
                     }
                 }  
