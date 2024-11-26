@@ -1,11 +1,11 @@
 package searchengine;
 
-import java.io.FileNotFoundException;
+//import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.Collections;
+//import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -40,15 +40,16 @@ public class QueryHandler {
                 for (String word : words) {
                     invertedIndex.putIfAbsent(word, new ArrayList<String>());
 
+                    
                     List<String> docList = invertedIndex.get(word);
 
                     if (!docList.contains(currentPage)) {
                         docList.add(currentPage + "*" + currentTitle);
                     }
-                }
-
-                i++;
+                }  
             }
+
+            i++;
         }
     }
 
