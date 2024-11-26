@@ -21,7 +21,7 @@ public class WebServer {
   QueryHandler pages;
   HttpServer server;
 
-  WebServer(int port, String filename) throws IOException {
+  public WebServer(int port, String filename) throws IOException {
     this.pages = new QueryHandler(filename);
 
     server = HttpServer.create(new InetSocketAddress(port), BACKLOG);
@@ -40,18 +40,19 @@ public class WebServer {
     System.out.println("╰"+"─".repeat(msg.length())+"╯");
   }
   
-  void search(HttpExchange io) {
+  public void search(HttpExchange io) {
     var searchTerm = io.getRequestURI().getRawQuery().split("=")[1];
     var response = new ArrayList<String>();
     for (var page : pages.search(searchTerm)) {
+      String[] result = page.split("\\*");
       response.add(String.format("{\"url\": \"%s\", \"title\": \"%s\"}",
-        page.get(0).substring(6), page.get(1)));
+        result[0], result[1]));
     }
     var bytes = response.toString().getBytes(CHARSET);
     respond(io, 200, "application/json", bytes);
   }
 
-  byte[] getFile(String filename) {
+  public byte[] getFile(String filename) {
     try {
       return Files.readAllBytes(Paths.get(filename));
     } catch (IOException e) {
@@ -60,7 +61,7 @@ public class WebServer {
     }
   }
 
-  void respond(HttpExchange io, int code, String mime, byte[] response) {
+  public void respond(HttpExchange io, int code, String mime, byte[] response) {
     try {
       io.getResponseHeaders()
           .set("Content-Type", String.format("%s; charset=%s", mime, CHARSET.name()));

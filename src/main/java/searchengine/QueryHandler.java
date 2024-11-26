@@ -11,12 +11,56 @@ import java.util.List;
 import java.util.Map;
 
 public class QueryHandler {
-    private List<List<String>> pages = new ArrayList<>();
+    //private List<List<String>> pages = new ArrayList<>();
+    private Map<String, List<String>> invertedIndex; 
 
     public QueryHandler(String filename) throws IOException {
         //createPages(filename);
+        this.invertedIndex = new HashMap<>();
         invertedIndex(filename);
     }
+
+    private void invertedIndex(String filename) throws IOException{
+        
+        List<String> lines = Files.readAllLines(Paths.get(filename));
+        String currentPage = null;
+        String currentTitle = null;
+        int i = 0;
+
+        for (String line : lines) {
+
+            if (line.startsWith("*PAGE")) {
+                currentPage = line.substring(6).trim();
+                currentTitle = lines.get(i+1);
+
+            } else if (currentPage != null) {
+
+                invertedIndex.putIfAbsent(line, new ArrayList<String>());
+
+                List<String> docList = invertedIndex.get(line);
+
+                if (!docList.contains(currentPage)) {
+                    docList.add(currentPage+"*"+currentTitle);
+                }
+            }
+    
+            i++;
+        }
+    }
+
+    public List<String> search(String searchTerm) {
+        List<String> result = new ArrayList<>();
+
+        if(invertedIndex.containsKey(searchTerm)){
+            result = invertedIndex.get(searchTerm);
+        }
+
+        if (result == null) {
+            System.out.println("No web page contains the query word.");
+        }
+
+        return result;
+    }  
 
     /* private void createPages(String filename) throws IOException {
         try {
@@ -36,20 +80,7 @@ public class QueryHandler {
         Collections.reverse(pages);
     } */
 
-    List<List<String>> search(String searchTerm) {
-        var result = new ArrayList<List<String>>();
-        for (var page : pages) {
-            if (page.contains(searchTerm)) {
-                result.add(page);
-            }
-        }
-        if (result.size() == 0) {
-            System.out.println("No web page contains the query word.");
-        }
-        return result;
-    }
-
-    /* List<List<String>> search(String searchTerm) {
+    /*  List<List<String>> search(String searchTerm) {
         var result = new ArrayList<List<String>>();
         for (var page : pages) {
             if (page.contains(searchTerm)) {
@@ -61,30 +92,4 @@ public class QueryHandler {
         }
         return result;
     } */
-
-    public void invertedIndex(String filename) throws IOException{
-        Map<String, List<String>> invertedIndex = new HashMap<>();
-
-        List<String> lines = Files.readAllLines(Paths.get(filename));
-        String currentPage = null;
-
-        for (String line : lines) {
-
-            if (line.startsWith("*PAGE")) {
-                currentPage = line.substring(6).trim();
-            } else if (currentPage != null) {
-
-                invertedIndex.putIfAbsent(line, new ArrayList<String>());
-
-                List<String> docList = invertedIndex.get(line);
-
-                if (!docList.contains(currentPage)) {
-                    docList.add(currentPage);
-                }
-            }
-
-        }
-
-    }
-
 }
