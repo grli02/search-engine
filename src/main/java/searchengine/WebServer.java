@@ -56,7 +56,7 @@ public class WebServer {
     respond(io, 200, "application/json", bytes);
   }
 
-  /*public void formatSearchTerm(String searchTerm) {
+  public void formatSearchTerm(String searchTerm) {
     String[] searchTermList = searchTerm.split("\\s");
 
     List<List<String>> totalResults = new ArrayList<>();
@@ -67,7 +67,7 @@ public class WebServer {
     for (List<String> result : totalResults) {
       intersection = intersection(result, result);
     }
-  }*/
+  }
 
   public byte[] getFile(String filename) {
     try {
