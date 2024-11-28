@@ -16,7 +16,6 @@ public class QueryHandler {
     private Map<String, List<String>> invertedIndex;
     private List<String> result;
 
-
     public QueryHandler(String filename) throws IOException {
         InvertedIndex invertedIndex = new InvertedIndex(filename);
         this.invertedIndex = invertedIndex.getInvertedIndex();
@@ -26,7 +25,7 @@ public class QueryHandler {
     public List<String> listOfResults(String searchTerm) {
 
         result = new ArrayList<>();
-        
+
         if (splitQuery(searchTerm).size() == 1) {
             searchTerm = searchTerm.toLowerCase();
             if (invertedIndex.containsKey(searchTerm)) {
@@ -37,11 +36,7 @@ public class QueryHandler {
                 orHandler(searchTerm);
 
             } else {
-                List<List<String>> results = new ArrayList<>();
-
-                for (String query : splitQuery(searchTerm)) {
-                    results.add(invertedIndex.get(query));
-                }
+                List<List<String>> results = spaceHandler(searchTerm);
 
                 result = intersectionOfResults(results);
             }
@@ -77,6 +72,17 @@ public class QueryHandler {
         return intermediateResult;
     }
 
+    public List<List<String>> spaceHandler(String searchTerm) {
+        List<List<String>> results = new ArrayList<>();
+
+        for (String query : splitQuery(searchTerm)) {
+            query = query.toLowerCase();
+            results.add(invertedIndex.get(query));
+        }
+
+        return results;
+    }
+
     public List<String> orHandler(String searchTerm) {
         List<String> orResults = new ArrayList<>();
 
@@ -85,14 +91,7 @@ public class QueryHandler {
         List<List<String>> intermediateResults = new ArrayList<>();
 
         for (String orResult : orResults) {
-            // Copied from listOfResults => should probs be a separate method:)
-
-            List<List<String>> results = new ArrayList<>();
-
-            for (String query : splitQuery(orResult)) {
-                query = query.toLowerCase();
-                results.add(invertedIndex.get(query));
-            }
+            List<List<String>> results = spaceHandler(orResult);
 
             intermediateResults.add(intersectionOfResults(results));
         }
