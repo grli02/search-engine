@@ -64,7 +64,7 @@ public class QueryHandler {
     public List<String> intersectionOfResults(List<List<String>> results) {
         List<String> intermediateResult = results.get(0);
 
-        for (int i = 1; i < results.size() - 1; i++) {
+        for (int i = 1; i < results.size(); i++) {
             intermediateResult = intermediateResult.stream()
                     .distinct()
                     .filter(results.get(i)::contains)

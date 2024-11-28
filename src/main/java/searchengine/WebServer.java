@@ -49,7 +49,8 @@ public class WebServer {
   public void serverSearch(HttpExchange io) {
     String searchTerm = io.getRequestURI().getQuery().split("=")[1];
 
-    List<String> result = searchHandler.performSearch(searchTerm);
+    List<String> result = queryHandler.listOfResults(searchTerm);
+    //List<String> result = searchHandler.performSearch(searchTerm);
     List<String> formattedResults = searchHandler.formatSearch(result);
 
     byte[] bytes = formattedResults.toString().getBytes(CHARSET);
