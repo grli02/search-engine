@@ -16,16 +16,19 @@ public class QueryHandler {
     private Map<String, List<String>> invertedIndex;
     private List<String> result;
 
+
     public QueryHandler(String filename) throws IOException {
         InvertedIndex invertedIndex = new InvertedIndex(filename);
         this.invertedIndex = invertedIndex.getInvertedIndex();
 
-        result = new ArrayList<>();
     }
 
     public List<String> listOfResults(String searchTerm) {
 
+        result = new ArrayList<>();
+        
         if (splitQuery(searchTerm).size() == 1) {
+            searchTerm = searchTerm.toLowerCase();
             if (invertedIndex.containsKey(searchTerm)) {
                 result = invertedIndex.get(searchTerm);
             }
@@ -77,15 +80,17 @@ public class QueryHandler {
     public List<String> orHandler(String searchTerm) {
         List<String> orResults = new ArrayList<>();
 
-        orResults = Arrays.asList(searchTerm.split("OR"));
+        orResults = Arrays.asList(searchTerm.split(" OR "));
 
-        List<List<String>> results = new ArrayList<>();
         List<List<String>> intermediateResults = new ArrayList<>();
 
         for (String orResult : orResults) {
             // Copied from listOfResults => should probs be a separate method:)
 
+            List<List<String>> results = new ArrayList<>();
+
             for (String query : splitQuery(orResult)) {
+                query = query.toLowerCase();
                 results.add(invertedIndex.get(query));
             }
 
