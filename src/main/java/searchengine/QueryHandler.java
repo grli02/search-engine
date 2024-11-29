@@ -19,7 +19,6 @@ public class QueryHandler {
     public QueryHandler(String filename) throws IOException {
         InvertedIndex invertedIndex = new InvertedIndex(filename);
         this.invertedIndex = invertedIndex.getInvertedIndex();
-
     }
 
     public List<String> listOfResults(String searchTerm) {
@@ -60,15 +59,19 @@ public class QueryHandler {
     }
 
     public List<String> intersectionOfResults(List<List<String>> results) {
-        List<String> intermediateResult = results.get(0);
+        List<String> intermediateResult = new ArrayList<>();
 
-        for (int i = 1; i < results.size(); i++) {
-            intermediateResult = intermediateResult.stream()
-                    .distinct()
-                    .filter(results.get(i)::contains)
-                    .collect(Collectors.toList());
-        }
+        if(!results.contains(null)){
+            intermediateResult = results.get(0);
 
+            for (int i = 1; i < results.size(); i++) {
+                intermediateResult = intermediateResult.stream()
+                        .distinct()
+                        .filter(results.get(i)::contains)
+                        .collect(Collectors.toList());
+            } 
+        } 
+       
         return intermediateResult;
     }
 
