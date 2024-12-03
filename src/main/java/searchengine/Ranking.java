@@ -13,10 +13,12 @@ public class Ranking {
     List<String> listOfResults;
     List<String> rankedResults;
 
-    public Ranking(String filename) throws IOException {
-        this.listOfResults = new QueryHandler(filename).listOfResults(filename);
+    public Ranking(String filename, String searchTerm) throws IOException {
+        this.listOfResults = new QueryHandler(filename).listOfResults(searchTerm);
         this.rankedResults = new ArrayList<>();
     }
+
+    
 
     public List<String> rank(){
         Map<Double, String> rankedMap = new TreeMap<>();
@@ -29,6 +31,8 @@ public class Ranking {
 
         return rankedResults;
     }
+
+
 
     // Term-frequency aka tf: 
     // number of times a term shows up in a document divided by the total amount of words
@@ -48,7 +52,5 @@ public class Ranking {
 
         return idf;
     }
-
-
 
 }

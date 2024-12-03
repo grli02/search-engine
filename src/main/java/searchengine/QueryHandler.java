@@ -20,6 +20,7 @@ import java.util.stream.Collectors;
  */
 public class QueryHandler {
     private Map<String, List<String>> invertedIndex;
+    private List<Page> pages;
     private List<String> result;
 
     /**
@@ -31,6 +32,9 @@ public class QueryHandler {
     public QueryHandler(String filename) throws IOException {
         InvertedIndex invertedIndex = new InvertedIndex(filename);
         this.invertedIndex = invertedIndex.getInvertedIndex();
+
+        Pages pages = new Pages(filename);
+        this.pages = pages.getPages();
     }
 
     /**Retrieves a list of results for the given search term

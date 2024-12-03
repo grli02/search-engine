@@ -10,25 +10,38 @@ import java.io.IOException;
 
 public class Pages {
 
-    private List<List<String>> pages = new ArrayList<>();
+    private List<Page> pages;
+    /**
+     * 
+     * @param filename
+     * @throws IOException
+     */
 
     public Pages(String filename) throws IOException {
+
+        this.pages = new ArrayList<>();
+
         try {
-        
-    List<String> lines = Files.readAllLines(Paths.get(filename));
 
-      var lastIndex = lines.size();
-      for (var i = lines.size() - 1; i >= 0; --i) {
-        if (lines.get(i).startsWith("*PAGE")) {
-          pages.add(lines.subList(i, lastIndex));
-          lastIndex = i;
+            List<String> lines = Files.readAllLines(Paths.get(filename));
+
+            var lastIndex = lines.size();
+            for (var i = lines.size() - 1; i >= 0; --i) {
+                if (lines.get(i).startsWith("*PAGE")) {
+                    Page page = new Page(lines.subList(i, lastIndex));
+
+                    pages.add(page);
+                    lastIndex = i;
+                }
+            }
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
         }
-      }
-    } catch (FileNotFoundException e) {
-      e.printStackTrace();
+        Collections.reverse(pages);
     }
-    Collections.reverse(pages);
-    }
-}
-    
 
+    public List<Page> getPages() {
+        return pages;
+    }
+
+}
