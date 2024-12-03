@@ -12,15 +12,32 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/**
+ * Handles queries against the inverted index to retrieve relevant search results
+ * 
+ * @version?
+ * @author?
+ */
 public class QueryHandler {
     private Map<String, List<String>> invertedIndex;
     private List<String> result;
 
+    /**
+     * Constructs a new instance of QueryHandler
+     * 
+     * @param filename the name of the file
+     * @throws IOException IO Exception if an I/O error occors while reading the file
+     */
     public QueryHandler(String filename) throws IOException {
         InvertedIndex invertedIndex = new InvertedIndex(filename);
         this.invertedIndex = invertedIndex.getInvertedIndex();
     }
 
+    /**Retrieves a list of results for the given search term
+     * 
+     * @param searchTerm the term to search for
+     * @return a List of file references that match the search term
+     */
     public List<String> listOfResults(String searchTerm) {
 
         result = new ArrayList<>();
@@ -44,6 +61,11 @@ public class QueryHandler {
         return result;
     }
 
+    /**
+     * Splits a search term into individual words
+     * @param searchTerm the term to search for
+     * @return a List of individual query words
+     */
     public List<String> splitQuery(String searchTerm) {
         List<String> queries = new ArrayList<>();
 
@@ -58,10 +80,16 @@ public class QueryHandler {
         return queries;
     }
 
+    /**
+     * Finds the intersection of multiple result sets
+     * @param results a List of List containing the file references 
+     * @return a List of files that the input Lists have in common
+     */
+
     public List<String> intersectionOfResults(List<List<String>> results) {
         List<String> intermediateResult = new ArrayList<>();
 
-        if(!results.contains(null)){
+        if (!results.contains(null)) {
             intermediateResult = results.get(0);
 
             for (int i = 1; i < results.size(); i++) {
@@ -69,12 +97,17 @@ public class QueryHandler {
                         .distinct()
                         .filter(results.get(i)::contains)
                         .collect(Collectors.toList());
-            } 
-        } 
-       
+            }
+        }
+
         return intermediateResult;
     }
 
+    /**
+     * Handles multi word search terms by splitting them
+     * @param searchTerm the term to search for
+     * @return a List of a list that contains the results for a single term
+     */
     public List<List<String>> spaceHandler(String searchTerm) {
         List<List<String>> results = new ArrayList<>();
 
@@ -85,6 +118,12 @@ public class QueryHandler {
 
         return results;
     }
+
+    /**
+     * Processes queries separated by "OR"
+     * @param searchTerm the term to search for
+     * @return a combined List  of results for all components of the query
+     */
 
     public List<String> orHandler(String searchTerm) {
         List<String> orResults = new ArrayList<>();

@@ -7,11 +7,24 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
+/**
+ * Handles the logic behind the inverted index for more effecient searches
+ * <p> Matches each unique word to the files that contain that specific word
+ * 
+ * @version?
+ * @author? 
+ */
 public class InvertedIndex {
 
-    private Map<String, List<String>> invertedIndex;
 
+
+    private Map<String, List<String>> invertedIndex;
+/**
+ * Constructs a new instance of the inverted index by reading and processing the specified file
+ * 
+ * @param filename the name of the file
+ * @throws IOException IO Exception if an I/O error occors while reading the file
+ */
     public InvertedIndex(String filename) throws IOException {
         this.invertedIndex = new HashMap<>();
 
@@ -50,6 +63,11 @@ public class InvertedIndex {
             i++;
         }
     }
+
+    /**
+     * Retrieves the inverted index
+     * @return a map with unique words as keys and values are the documents that contain the words
+     */
 
     public Map<String, List<String>> getInvertedIndex() {
         return invertedIndex;

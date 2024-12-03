@@ -16,15 +16,27 @@ import java.util.List;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
+/**
+ * Handles server based logic
+ * @version?
+ * @author? 
+ */
 
 public class WebServer {
   static final int BACKLOG = 0;
   static final Charset CHARSET = StandardCharsets.UTF_8;
 
   private QueryHandler queryHandler;
-  HttpServer server;
+  private HttpServer server;
   private SearchHandler searchHandler;
 
+  /**
+   * Constructs a new instance of the webserver and sets up HTTP server contexts.
+   * 
+   * @param port the port number where the server checks for incoming HTTP requests  
+   * @param filename the filename is used to initialize the Queryhandler
+   * @throws IOException if an I/O error occurs while creating the server or while setting up the contexts
+   */
   public WebServer(int port, String filename) throws IOException {
     this.queryHandler = new QueryHandler(filename);
     this.searchHandler = new SearchHandler(queryHandler);
@@ -46,6 +58,11 @@ public class WebServer {
     System.out.println("╰" + "─".repeat(msg.length()) + "╯");
   }
 
+/**
+ * Handles the search requests sent to the server and responds with the formatted search results.
+ * 
+ * @param io the HttpExchange object that represents the incoming HTTP request and response context.
+ */
   public void serverSearch(HttpExchange io) {
     String searchTerm = io.getRequestURI().getQuery().split("=")[1];
 
@@ -72,6 +89,11 @@ public class WebServer {
    * }
    */
 
+   /**
+    * Reads the contents of a file and returns it as a byte array
+    * @param filename the name of the file to be read
+    * @return byte array
+    */
   public byte[] getFile(String filename) {
     try {
       return Files.readAllBytes(Paths.get(filename));
@@ -80,6 +102,16 @@ public class WebServer {
       return new byte[0];
     }
   }
+
+
+  /**
+   * Sends a response in a HTTP format with a status code, MIME type and response body.
+   * 
+   * @param io the HttpExchange object that represents the incoming HTTP request and response context.
+   * @param code the HTTP status code to include in the response.
+   * @param mime the MIME type of the response content
+   * @param response the response body as a byte array
+   */
 
   public void respond(HttpExchange io, int code, String mime, byte[] response) {
     try {
