@@ -70,7 +70,7 @@ public class QueryHandler {
      * @param searchTerm the term to search for
      * @return a List of individual query words
      */
-    public List<String> splitQuery(String searchTerm) {
+    private List<String> splitQuery(String searchTerm) {
         List<String> queries = new ArrayList<>();
 
         searchTerm.toLowerCase().trim();
@@ -90,7 +90,7 @@ public class QueryHandler {
      * @return a List of files that the input Lists have in common
      */
 
-    public List<String> intersectionOfResults(List<List<String>> results) {
+    private List<String> intersectionOfResults(List<List<String>> results) {
         List<String> intermediateResult = new ArrayList<>();
 
         if (!results.contains(null)) {
@@ -112,7 +112,7 @@ public class QueryHandler {
      * @param searchTerm the term to search for
      * @return a List of a list that contains the results for a single term
      */
-    public List<List<String>> spaceHandler(String searchTerm) {
+    private List<List<String>> spaceHandler(String searchTerm) {
         List<List<String>> results = new ArrayList<>();
 
         for (String query : splitQuery(searchTerm)) {
@@ -129,7 +129,7 @@ public class QueryHandler {
      * @return a combined List  of results for all components of the query
      */
 
-    public List<String> orHandler(String searchTerm) {
+    private List<String> orHandler(String searchTerm) {
         List<String> orResults = new ArrayList<>();
 
         orResults = Arrays.asList(searchTerm.split(" OR "));

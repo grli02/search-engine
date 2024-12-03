@@ -37,7 +37,7 @@ public class SearchHandler {
      * @param searchTerm the search term to process and search for
      * @return a list of the results for each word in the search
      */
-    public List<String> performSearch(String searchTerm) {
+/*     public List<String> performSearch(String searchTerm) {
         String[] searchTermList = searchTerm.split("\\s");
         List<String> totalResults = new ArrayList<>();
 
@@ -47,7 +47,7 @@ public class SearchHandler {
 
         return totalResults;
 
-    }
+    } */
 
     /**
      * Formats the search results into a JSON-compatible structure
