@@ -27,7 +27,7 @@ public class WebServer {
   static final Charset CHARSET = StandardCharsets.UTF_8;
 
   private QueryHandler queryHandler;
-  private HttpServer server;
+  HttpServer server;
   private SearchHandler searchHandler;
 
   /**
