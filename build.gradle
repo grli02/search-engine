@@ -30,13 +30,17 @@ repositories {
 }
 
 dependencies {
-    // Use JUnit Jupiter API for testing.
-    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.1'
+    // Include JUnit Jupiter (JUnit 5)
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
 
-    // Use JUnit Jupiter Engine for testing.
-    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.1'
+    // Optionally include the JUnit Platform Launcher for IDE support
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.0'
 
+    // For older JUnit 4 tests, you can add compatibility with the following:
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.junit.vintage:junit-vintage-engine:5.10.0'
 }
+
 
 application {
     // Define the main class for the application
