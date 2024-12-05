@@ -15,9 +15,6 @@ import java.util.Map;
  * @author? 
  */
 public class InvertedIndex {
-
-
-
     private Map<String, List<String>> invertedIndex;
 /**
  * Constructs a new instance of the inverted index by reading and processing the specified file

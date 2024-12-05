@@ -1,15 +1,9 @@
 package searchengine;
 
-//import java.io.FileNotFoundException;
 import java.io.IOException;
-//import java.nio.file.Files;
-//import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.Arrays;
-//import java.util.Collections;
-//import java.util.HashMap;
+//import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
@@ -19,22 +13,24 @@ import java.util.stream.Collectors;
  * @author?
  */
 public class QueryHandler {
-    private Map<String, List<String>> invertedIndex;
-    private List<Page> pages;
-    private List<String> result;
-
+    private InvertedIndex invertedIndex;
+    //private Pages pages;
+    private List<String> formattedSearchTerm;
+    private List<List<String>> formattedOrSearchTerm;
+    
     /**
      * Constructs a new instance of QueryHandler
      * 
      * @param filename the name of the file
      * @throws IOException IO Exception if an I/O error occors while reading the file
      */
-    public QueryHandler(String filename) throws IOException {
-        InvertedIndex invertedIndex = new InvertedIndex(filename);
-        this.invertedIndex = invertedIndex.getInvertedIndex();
+    public QueryHandler(InvertedIndex invertedIndex) {
+        this.invertedIndex = invertedIndex;
+        //this.pages = pages;
 
-        Pages pages = new Pages(filename);
-        this.pages = pages.getPages();
+        /* SearchTermHandler searchTermHandler = new SearchTermHandler(searchTerm);
+        formattedSearchTerm = searchTermHandler.getFormattedSearchTerm();
+        formattedOrSearchTerm = searchTermHandler.getFormattedORSearchTerm(); */
     }
 
     /**Retrieves a list of results for the given search term
@@ -42,18 +38,31 @@ public class QueryHandler {
      * @param searchTerm the term to search for
      * @return a List of file references that match the search term
      */
-    public List<String> listOfResults(String searchTerm) throws IOException {
+    public List<String> listOfResults(String searchTerm) {
+        SearchTermHandler searchTermHandler = new SearchTermHandler(searchTerm);
+        formattedSearchTerm = searchTermHandler.getFormattedSearchTerm();
+        formattedOrSearchTerm = searchTermHandler.getFormattedORSearchTerm();
 
-        result = new ArrayList<>();
+        List<String> result = new ArrayList<>();
 
-        if (splitQuery(searchTerm).size() == 1) {
-            searchTerm = searchTerm.toLowerCase();
-            if (invertedIndex.containsKey(searchTerm)) {
-                result = invertedIndex.get(searchTerm);
+        if (formattedSearchTerm.size() != 0) {
+            if (formattedSearchTerm.size() == 1 && invertedIndex.getInvertedIndex().containsKey(formattedSearchTerm.get(0))) {
+                result = invertedIndex.getInvertedIndex().get(formattedSearchTerm.get(0));
             }
-        } else if (splitQuery(searchTerm).size() > 1) {
+            else if(formattedSearchTerm.size() > 1){
+                List<List<String>> results = spaceHandler(formattedSearchTerm);
+
+                result = intersectionOfResults(results);
+            }
+        
+        } else if(formattedOrSearchTerm.size() != 0){
+            result = orHandler(formattedOrSearchTerm, result);
+        }
+        
+        //
+      /*   else if (formattedSearchTerm == null) {
             if (searchTerm.contains("OR")) {
-                orHandler(searchTerm);
+                orHandler(searchTerm, result);
 
             } else {
                 List<List<String>> results = spaceHandler(searchTerm);
@@ -63,20 +72,21 @@ public class QueryHandler {
         }
 
         if(result.size()>2){
-            Ranker ranker = new Ranker(result, searchTerm, invertedIndex);
+            Ranker ranker = new Ranker(searchTerm, invertedIndex);
 
-            result = ranker.rank(searchTerm, pages);
-        }
+            result = ranker.rank(searchTerm, pages, result);
+        }*/
 
-        return result;
+        return result; 
     }
 
+    
     /**
      * Splits a search term into individual words
      * @param searchTerm the term to search for
      * @return a List of individual query words
      */
-    private List<String> splitQuery(String searchTerm) {
+    /* private List<String> splitQuery(String searchTerm) {
         List<String> queries = new ArrayList<>();
 
         searchTerm.toLowerCase().trim();
@@ -88,7 +98,7 @@ public class QueryHandler {
         }
 
         return queries;
-    }
+    }  */
 
     /**
      * Finds the intersection of multiple result sets
@@ -118,12 +128,12 @@ public class QueryHandler {
      * @param searchTerm the term to search for
      * @return a List of a list that contains the results for a single term
      */
-    private List<List<String>> spaceHandler(String searchTerm) {
+    private List<List<String>> spaceHandler(List<String> formattedSearchTerm) {
         List<List<String>> results = new ArrayList<>();
 
-        for (String query : splitQuery(searchTerm)) {
+        for (String query : formattedSearchTerm) {
             query = query.toLowerCase();
-            results.add(invertedIndex.get(query));
+            results.add(invertedIndex.getInvertedIndex().get(query));
         }
 
         return results;
@@ -135,15 +145,15 @@ public class QueryHandler {
      * @return a combined List  of results for all components of the query
      */
 
-    private List<String> orHandler(String searchTerm) {
-        List<String> orResults = new ArrayList<>();
+    private List<String> orHandler(List<List<String>> formattedOrSearchTerm, List<String> result) {
+        //List<String> orResults = new ArrayList<>();
 
-        orResults = Arrays.asList(searchTerm.split(" OR "));
+        //orResults = Arrays.asList(searchTerm.split(" OR "));
 
         List<List<String>> intermediateResults = new ArrayList<>();
 
-        for (String orResult : orResults) {
-            List<List<String>> results = spaceHandler(orResult);
+        for (List<String> formattedSearchTerm : formattedOrSearchTerm) {
+            List<List<String>> results = spaceHandler(formattedSearchTerm);
 
             intermediateResults.add(intersectionOfResults(results));
         }

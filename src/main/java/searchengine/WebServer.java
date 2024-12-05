@@ -38,7 +38,7 @@ public class WebServer {
    * @throws IOException if an I/O error occurs while creating the server or while setting up the contexts
    */
   public WebServer(int port, String filename) throws IOException {
-    this.queryHandler = new QueryHandler(filename);
+    this.queryHandler = new QueryHandler(new InvertedIndex(filename));
     this.searchHandler = new SearchHandler(queryHandler);
     server = HttpServer.create(new InetSocketAddress(port), BACKLOG);
 

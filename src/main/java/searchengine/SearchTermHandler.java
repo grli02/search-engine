@@ -20,7 +20,7 @@ public class SearchTermHandler {
 
     private void format(String searchTerm){
         if(!searchTerm.contains("OR")){
-            formattedSearchTerm = splitQuery(searchTerm);
+            formattedSearchTerm = splitQuery(searchTerm.toLowerCase());
         } 
     }
 
@@ -31,7 +31,7 @@ public class SearchTermHandler {
             orSearchTerms = Arrays.asList(searchTerm.split(" OR "));
 
             for(String term : orSearchTerms){
-                formattedORSearchTerm.add(splitQuery(term));
+                formattedORSearchTerm.add(splitQuery(term.toLowerCase()));
             }
         }
     }

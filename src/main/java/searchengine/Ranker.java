@@ -1,6 +1,5 @@
 package searchengine;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -8,22 +7,20 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 public class Ranker {
-    private List<String> listOfResults;
     private List<String> rankedResults;
+    private InvertedIndex invertedIndex;
     private SearchTermHandler searchTermHandler;
-    private Map<String, List<String>> invertedIndex;
 
     
-    public Ranker(List<String> listOfResults, String searchTerm, Map<String,List<String>> invertedIndex) throws IOException {
-        this.listOfResults = listOfResults;
+    public Ranker(String searchTerm, InvertedIndex invertedIndex) {
         rankedResults = new ArrayList<>();
         searchTermHandler = new SearchTermHandler(searchTerm);
         this.invertedIndex = invertedIndex;
     }
 
-    public List<String> rank(String searchTerm, List<Page> pages) {
+    public List<String> rank(String searchTerm, Pages pages, List<String> listOfResults) {
 
-        Map<String, Double> rankedMap = createRankedMap(searchTerm, pages);
+        Map<String, Double> rankedMap = createRankedMap(searchTerm, pages, listOfResults);
 
         rankedResults = rankedMap.entrySet().stream()
                                 .sorted(Entry.<String,Double>comparingByValue()
@@ -33,7 +30,7 @@ public class Ranker {
         return rankedResults;
     }
 
-    private Map<String, Double> createRankedMap(String searchTerm, List<Page> pages) {
+    private Map<String, Double> createRankedMap(String searchTerm, Pages pages, List<String> listOfResults) {
 
         Map<String, Double> rankedMap = new HashMap<>();
 
@@ -65,13 +62,13 @@ public class Ranker {
         return rankedMap;
     }
 
-    private Double calculateScore(List<Page> pages, List<String> searchTerms, String result){
+    private Double calculateScore(Pages pages, List<String> searchTerms, String result){
         Double scoreSum = 0.0;
 
         for (String term : searchTerms) {
-            Double idf = calculateIDF(pages.size(), invertedIndex.get(term).size());
+            Double idf = calculateIDF(pages.getPages().size(), invertedIndex.getInvertedIndex().get(term).size());
             
-            for (Page page : pages) {
+            for (Page page : pages.getPages()) {
                 if (result.equals(page.getPageID())) {
                     Double tf = calculateTF(termCounter(term, page), page.getWordCount());
 

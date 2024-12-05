@@ -1,7 +1,6 @@
 package searchengine;
 
 import java.util.List;
-import java.io.IOException;
 
 public class Page {
 
@@ -11,7 +10,7 @@ public class Page {
   private String pageID;
   private int wordCount;
 
-  public Page(List<String> pageList) throws IOException {
+  public Page(List<String> pageList) {
 
     this.page = pageList;
     this.url = pageList.get(0).substring(6);
