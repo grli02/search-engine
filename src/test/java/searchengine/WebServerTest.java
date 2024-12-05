@@ -22,7 +22,7 @@ import org.junit.jupiter.api.TestInstance;
 @TestInstance(Lifecycle.PER_CLASS)
 public class WebServerTest {
     WebServer server = null;
-
+//Fra før
     @BeforeAll
     void setUp() {
         try {
@@ -44,7 +44,7 @@ public class WebServerTest {
         server = null;
     }
 
-//Skal ændres, virker forkert?
+//Skal ændres, virker forkert? fra før
 
     @Test
     void lookupWebServer() {
@@ -82,7 +82,10 @@ public class WebServerTest {
         assertEquals(0, fileContent.length, "The file content should be empty for an invalid file");
     }
 
-    private String httpGet(String url) {
+
+    //Fra før
+    @Test
+    public String httpGet(String url) {
         var uri = URI.create(url);
         var client = HttpClient.newHttpClient();
         var request = HttpRequest.newBuilder().uri(uri).GET().build();

@@ -2,28 +2,28 @@ package searchengine;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
+// import org.junit.jupiter.api.AfterAll;
+// import org.junit.jupiter.api.BeforeAll;
+// import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInstance;
+//import org.junit.jupiter.api.TestInstance;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
+//import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.*;
 
 class QueryHandlerTest {
-    private InvertedIndex invertedIndex;
+
+    //private InvertedIndex invertedIndex;
 
 
     @Test
-    void testSingleWordQuery() throws IOException {
+    public void testSingleWordQuery() throws IOException {
         String testFileName = Files.readString(Paths.get("config.txt")).strip();
-        InvertedIndex invertedIndex = new InvertedIndex(testFileName);
 
-        QueryHandler queryHandler = new QueryHandler(invertedIndex);
+        QueryHandler queryHandler = new QueryHandler(new InvertedIndex(new Pages(testFileName)));
 
         List<String> results = queryHandler.listOfResults("word1");
 
@@ -36,9 +36,7 @@ class QueryHandlerTest {
     @Test
     void testMultiTermQuery() throws IOException {
         String testFileName = Files.readString(Paths.get("config.txt")).strip();
-        InvertedIndex invertedIndex = new InvertedIndex(testFileName);
-
-        QueryHandler queryHandler = new QueryHandler(invertedIndex);
+        QueryHandler queryHandler = new QueryHandler(new InvertedIndex(new Pages(testFileName)));
 
         List<String> results = queryHandler.listOfResults("word1 word2");
 
@@ -51,9 +49,7 @@ class QueryHandlerTest {
     @Test
     void testMultiTermQueryWithOr() throws IOException {
         String testFileName = Files.readString(Paths.get("config.txt")).strip();
-        InvertedIndex invertedIndex = new InvertedIndex(testFileName);
-
-        QueryHandler queryHandler = new QueryHandler(invertedIndex);
+        QueryHandler queryHandler = new QueryHandler(new InvertedIndex(new Pages(testFileName)));
 
         List<String> results = queryHandler.listOfResults("word1 OR word3");
 
@@ -67,9 +63,7 @@ class QueryHandlerTest {
     void testQueryRanking() throws IOException {
 
         String testFileName = Files.readString(Paths.get("config.txt")).strip();
-        InvertedIndex invertedIndex = new InvertedIndex(testFileName);
-
-        QueryHandler queryHandler = new QueryHandler(invertedIndex);
+        QueryHandler queryHandler = new QueryHandler(new InvertedIndex(new Pages(testFileName)));
 
         List<String> firstQuery = queryHandler.listOfResults("word1 OR word2");
         List<String> secondaryQuery = queryHandler.listOfResults("word1 word3 OR word1");
