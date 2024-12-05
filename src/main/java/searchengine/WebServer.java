@@ -1,18 +1,12 @@
 package searchengine;
 
-//import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-//import java.util.ArrayList;
-//import java.util.Collection;
-//import java.util.HashSet;
 import java.util.List;
-//import java.util.Collections;
-//import java.util.List;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -38,8 +32,9 @@ public class WebServer {
    * @throws IOException if an I/O error occurs while creating the server or while setting up the contexts
    */
   public WebServer(int port, String filename) throws IOException {
-    this.queryHandler = new QueryHandler(new InvertedIndex(filename));
-    this.searchHandler = new SearchHandler(queryHandler);
+
+    this.queryHandler = new QueryHandler(new InvertedIndex(new Pages(filename)));
+    this.searchHandler = new SearchHandler();
     server = HttpServer.create(new InetSocketAddress(port), BACKLOG);
 
     server.createContext("/", io -> respond(io, 200, "text/html", getFile("web/index.html")));
@@ -67,27 +62,11 @@ public class WebServer {
     String searchTerm = io.getRequestURI().getQuery().split("=")[1];
 
     List<String> result = queryHandler.listOfResults(searchTerm);
-    //List<String> result = searchHandler.performSearch(searchTerm);
     List<String> formattedResults = searchHandler.formatSearch(result);
 
     byte[] bytes = formattedResults.toString().getBytes(CHARSET);
     respond(io, 200, "application/json", bytes);
   }
-
-  /*
-   * public void formatSearchTerm(String searchTerm) {
-   * String[] searchTermList = searchTerm.split("\\s");
-   * 
-   * List<List<String>> totalResults = new ArrayList<>();
-   * for (String subQuery : searchTermList) {
-   * totalResults.add(pages.listOfResults(subQuery));
-   * }
-   * HashSet<String> intersection = new HashSet<>();
-   * for (List<String> result : totalResults) {
-   * intersection = intersection(result, result);
-   * }
-   * }
-   */
 
    /**
     * Reads the contents of a file and returns it as a byte array

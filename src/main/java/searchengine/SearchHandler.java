@@ -18,7 +18,7 @@ public class SearchHandler {
     // static final int BACKLOG = 0;
     // static final Charset CHARSET = StandardCharsets.UTF_8;
 
-    private QueryHandler queryHandler;
+    //private QueryHandler queryHandler;
 
     // private HttpServer server;
 
@@ -26,8 +26,8 @@ public class SearchHandler {
      * Constructs a new instance of SearchHandler 
      * @param queryHandler the queryHandler from the QueryHandler class
      */
-    public SearchHandler(QueryHandler queryHandler) {
-        this.queryHandler = queryHandler;
+    public SearchHandler() {
+        
     }
 
     /**

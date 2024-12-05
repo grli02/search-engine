@@ -1,6 +1,5 @@
 package searchengine;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -38,7 +37,7 @@ public class QueryHandler {
 
         if (formattedSearchTerm.size() != 0) {
             if (formattedSearchTerm.size() == 1 && invertedIndex.getInvertedIndex().containsKey(formattedSearchTerm.get(0))) {
-                result = invertedIndex.getInvertedIndex().get(formattedSearchTerm.get(0));
+                result.addAll(invertedIndex.getInvertedIndex().get(formattedSearchTerm.get(0)));
             }
             else if(formattedSearchTerm.size() > 1){
                 List<List<String>> results = spaceHandler(formattedSearchTerm);
@@ -86,7 +85,9 @@ public class QueryHandler {
 
         for (String query : formattedSearchTerm) {
             query = query.toLowerCase();
-            results.add(invertedIndex.getInvertedIndex().get(query));
+            List<String> intermediate = new ArrayList<>();
+            intermediate.addAll(invertedIndex.getInvertedIndex().get(query));
+            results.add(intermediate);
         }
 
         return results;
