@@ -2,7 +2,6 @@ package searchengine;
 
 import java.io.IOException;
 import java.util.ArrayList;
-//import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -14,9 +13,6 @@ import java.util.stream.Collectors;
  */
 public class QueryHandler {
     private InvertedIndex invertedIndex;
-    //private Pages pages;
-    private List<String> formattedSearchTerm;
-    private List<List<String>> formattedOrSearchTerm;
     
     /**
      * Constructs a new instance of QueryHandler
@@ -26,11 +22,6 @@ public class QueryHandler {
      */
     public QueryHandler(InvertedIndex invertedIndex) {
         this.invertedIndex = invertedIndex;
-        //this.pages = pages;
-
-        /* SearchTermHandler searchTermHandler = new SearchTermHandler(searchTerm);
-        formattedSearchTerm = searchTermHandler.getFormattedSearchTerm();
-        formattedOrSearchTerm = searchTermHandler.getFormattedORSearchTerm(); */
     }
 
     /**Retrieves a list of results for the given search term
@@ -40,8 +31,8 @@ public class QueryHandler {
      */
     public List<String> listOfResults(String searchTerm) {
         SearchTermHandler searchTermHandler = new SearchTermHandler(searchTerm);
-        formattedSearchTerm = searchTermHandler.getFormattedSearchTerm();
-        formattedOrSearchTerm = searchTermHandler.getFormattedORSearchTerm();
+        List<String> formattedSearchTerm = searchTermHandler.getFormattedSearchTerm();
+        List<List<String>> formattedOrSearchTerm = searchTermHandler.getFormattedORSearchTerm();
 
         List<String> result = new ArrayList<>();
 
@@ -59,46 +50,8 @@ public class QueryHandler {
             result = orHandler(formattedOrSearchTerm, result);
         }
         
-        //
-      /*   else if (formattedSearchTerm == null) {
-            if (searchTerm.contains("OR")) {
-                orHandler(searchTerm, result);
-
-            } else {
-                List<List<String>> results = spaceHandler(searchTerm);
-
-                result = intersectionOfResults(results);
-            }
-        }
-
-        if(result.size()>2){
-            Ranker ranker = new Ranker(searchTerm, invertedIndex);
-
-            result = ranker.rank(searchTerm, pages, result);
-        }*/
-
         return result; 
     }
-
-    
-    /**
-     * Splits a search term into individual words
-     * @param searchTerm the term to search for
-     * @return a List of individual query words
-     */
-    /* private List<String> splitQuery(String searchTerm) {
-        List<String> queries = new ArrayList<>();
-
-        searchTerm.toLowerCase().trim();
-
-        if (!searchTerm.contains(" ")) {
-            queries.add(searchTerm);
-        } else if (searchTerm.contains(" ")) {
-            queries = Arrays.asList(searchTerm.split(" "));
-        }
-
-        return queries;
-    }  */
 
     /**
      * Finds the intersection of multiple result sets
