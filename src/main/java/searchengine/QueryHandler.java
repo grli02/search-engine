@@ -42,7 +42,7 @@ public class QueryHandler {
      * @param searchTerm the term to search for
      * @return a List of file references that match the search term
      */
-    public List<String> listOfResults(String searchTerm) {
+    public List<String> listOfResults(String searchTerm) throws IOException {
 
         result = new ArrayList<>();
 
@@ -60,6 +60,12 @@ public class QueryHandler {
 
                 result = intersectionOfResults(results);
             }
+        }
+
+        if(result.size()>2){
+            Ranker ranker = new Ranker(result, searchTerm, invertedIndex);
+
+            result = ranker.rank(searchTerm, pages);
         }
 
         return result;

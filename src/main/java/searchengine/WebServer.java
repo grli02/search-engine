@@ -63,7 +63,7 @@ public class WebServer {
  * 
  * @param io the HttpExchange object that represents the incoming HTTP request and response context.
  */
-  public void serverSearch(HttpExchange io) {
+  public void serverSearch(HttpExchange io) throws IOException{
     String searchTerm = io.getRequestURI().getQuery().split("=")[1];
 
     List<String> result = queryHandler.listOfResults(searchTerm);

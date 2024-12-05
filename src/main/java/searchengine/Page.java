@@ -1,11 +1,6 @@
 package searchengine;
 
-import java.io.FileNotFoundException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Collections;
 import java.io.IOException;
 
 public class Page {
@@ -13,6 +8,7 @@ public class Page {
   private List<String> page;
   private String title;
   private String url;
+  private String pageID;
   private int wordCount;
 
   public Page(List<String> pageList) throws IOException {
@@ -20,6 +16,7 @@ public class Page {
     this.page = pageList;
     this.url = pageList.get(0).substring(6);
     this.title = pageList.get(1);
+    this.pageID = url+"*"+page;
     this.wordCount = pageList.size()-2;
 
   }
@@ -34,6 +31,10 @@ public class Page {
 
   public String getUrl() {
     return url;
+  }
+
+  public String getPageID(){
+    return pageID;
   }
 
   public int getWordCount() {
