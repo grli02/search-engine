@@ -24,9 +24,6 @@ public class QueryHandlerTest {
 
     @Test
     void testResultList() {
-        SearchTermHandler searchTermHandler = new SearchTermHandler("word1");
-        List<String> formattedSearchTerm = searchTermHandler.getFormattedSearchTerm();
-        List<List<String>> formattedOrSearchTerm = searchTermHandler.getFormattedORSearchTerm();
         List<String> results = queryHandler.listOfResults("word1");
 
         assertNotNull(results, "Results should not be null");
