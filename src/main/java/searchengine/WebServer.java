@@ -22,7 +22,6 @@ public class WebServer {
 
   private QueryHandler queryHandler;
   HttpServer server;
-  private SearchHandler searchHandler;
 
   /**
    * Constructs a new instance of the webserver and sets up HTTP server contexts.
@@ -34,7 +33,6 @@ public class WebServer {
   public WebServer(int port, String filename) throws IOException {
 
     this.queryHandler = new QueryHandler(new InvertedIndex(new Pages(filename)));
-    this.searchHandler = new SearchHandler();
     server = HttpServer.create(new InetSocketAddress(port), BACKLOG);
 
     server.createContext("/", io -> respond(io, 200, "text/html", getFile("web/index.html")));
@@ -62,7 +60,7 @@ public class WebServer {
     String searchTerm = io.getRequestURI().getQuery().split("=")[1];
 
     List<String> result = queryHandler.listOfResults(searchTerm);
-    List<String> formattedResults = searchHandler.formatSearch(result);
+    List<String> formattedResults = queryHandler.formatSearch(result);
 
     byte[] bytes = formattedResults.toString().getBytes(CHARSET);
     respond(io, 200, "application/json", bytes);

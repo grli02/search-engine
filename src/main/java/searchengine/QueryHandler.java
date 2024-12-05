@@ -1,5 +1,6 @@
 package searchengine;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -50,6 +51,25 @@ public class QueryHandler {
         }
         
         return result; 
+    }
+
+    /**
+     * Formats the search results into a JSON-compatible structure
+     * @param results a non-formated list of searchresults
+     * @return a list of formatted search results
+     */
+
+    public List<String> formatSearch(List<String> results) {
+
+        List<String> formattedResults = new ArrayList<>();
+
+        for (String page : results) {
+            String[] result = page.split("\\*");
+            formattedResults.add(String.format("{\"url\": \"%s\", \"title\": \"%s\"}",
+                    result[0], result[1]));
+        }
+        return formattedResults;
+
     }
 
     /**
