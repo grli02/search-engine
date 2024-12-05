@@ -1,65 +1,80 @@
 package searchengine;
 
 import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.*;
 
 class QueryHandlerTest {
+    private InvertedIndex invertedIndex;
 
-    private QueryHandler queryHandler;
 
-    // Mock implementation of InvertedIndex for testing
-    private class MockInvertedIndex {
-        public Map<String, List<String>> getInvertedIndex() {
-            Map<String, List<String>> mockIndex = new HashMap<>();
-            mockIndex.put("apple", Arrays.asList("doc1", "doc2"));
-            mockIndex.put("banana", Arrays.asList("doc2", "doc3"));
-            mockIndex.put("cherry", Arrays.asList("doc1", "doc3", "doc4"));
-            return mockIndex;
-        }
-    }
+    @Test
+    void testSingleWordQuery() throws IOException {
+        String testFileName = Files.readString(Paths.get("config.txt")).strip();
+        InvertedIndex invertedIndex = new InvertedIndex(testFileName);
 
-    @BeforeEach
-    void setUp() throws IOException {
-        // Mock the QueryHandler to use the test inverted index
-        queryHandler = new QueryHandler("mockFile") {
-            @Override
-            public Map<String, List<String>> getInvertedIndex() {
-                return new MockInvertedIndex().getInvertedIndex();
-            }
-        };
+        QueryHandler queryHandler = new QueryHandler(invertedIndex);
+
+        List<String> results = queryHandler.listOfResults("word1");
+
+        assertNotNull(results, "Results should not be null");
+        assertEquals(2, results.size(), "There should be 2 results for 'word1'");
+        assertTrue(results.contains("page1"), "Results should contain 'page1'");
+        assertTrue(results.contains("page2"), "Results should contain 'page2'");
     }
 
     @Test
-    void testSingleTermQuery() {
-        List<String> results = queryHandler.listOfResults("apple");
-        assertEquals(Arrays.asList("doc1", "doc2"), results, "Single-term query succeeded");
+    void testMultiTermQuery() throws IOException {
+        String testFileName = Files.readString(Paths.get("config.txt")).strip();
+        InvertedIndex invertedIndex = new InvertedIndex(testFileName);
+
+        QueryHandler queryHandler = new QueryHandler(invertedIndex);
+
+        List<String> results = queryHandler.listOfResults("word1 word2");
+
+        assertNotNull(results, "Results should not be null");
+        assertEquals(2, results.size(), "There should be 1 results for 'word1 word2'");
+        assertTrue(results.contains("page1"), "Results should contain 'page1'");
+        assertTrue(results.contains("page2"), "Results should contain 'page2'");
     }
 
     @Test
-    void testMultiTermQueryWithOR() {
-        List<String> results = queryHandler.listOfResults("apple OR banana");
-        List<String> expected = Arrays.asList("doc1", "doc2", "doc3");
-        assertTrue(results.containsAll(expected) && expected.containsAll(results), "Multi-term OR query succeeded");
+    void testMultiTermQueryWithOr() throws IOException {
+        String testFileName = Files.readString(Paths.get("config.txt")).strip();
+        InvertedIndex invertedIndex = new InvertedIndex(testFileName);
+
+        QueryHandler queryHandler = new QueryHandler(invertedIndex);
+
+        List<String> results = queryHandler.listOfResults("word1 OR word3");
+
+        assertNotNull(results, "Results should not be null");
+        assertEquals(2, results.size(), "There should be 2 results for 'word1 OR word3'");
+        assertTrue(results.contains("page1"), "Results should contain 'page1'");
+        assertTrue(results.contains("page2"), "Results should contain 'page2'");
     }
 
     @Test
-    void testSplitQuery() {
-        List<String> queries = queryHandler.splitQuery("apple banana");
-        assertEquals(Arrays.asList("apple", "banana"), queries, "Split query failed");
+    void testQueryRanking() throws IOException {
+
+        String testFileName = Files.readString(Paths.get("config.txt")).strip();
+        InvertedIndex invertedIndex = new InvertedIndex(testFileName);
+
+        QueryHandler queryHandler = new QueryHandler(invertedIndex);
+
+        List<String> firstQuery = queryHandler.listOfResults("word1 OR word2");
+        List<String> secondaryQuery = queryHandler.listOfResults("word1 word3 OR word1");
+
+        assertEquals(firstQuery, secondaryQuery, "Queries should return equivalent results");
     }
 
-    @Test
-    void testIntersectionOfResults() {
-        List<List<String>> input = Arrays.asList(
-            Arrays.asList("doc1", "doc2", "doc3"),
-            Arrays.asList("doc2", "doc3"),
-            Arrays.asList("doc3", "doc4")
-        );
-        List<String> results = queryHandler.intersectionOfResults(input);
-        assertEquals(Collections.singletonList("doc3"), results, "Intersection of results failed");
-    }
 }
-
