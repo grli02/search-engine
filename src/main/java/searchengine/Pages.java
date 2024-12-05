@@ -28,9 +28,11 @@ public class Pages {
             var lastIndex = lines.size();
             for (var i = lines.size() - 1; i >= 0; --i) {
                 if (lines.get(i).startsWith("*PAGE")) {
-                    Page page = new Page(lines.subList(i, lastIndex));
+                    if(lastIndex - i > 2){
 
-                    pages.add(page);
+                        pages.add(new Page(lines.subList(i, lastIndex)));
+                        
+                    }
                     lastIndex = i;
                 }
             }
