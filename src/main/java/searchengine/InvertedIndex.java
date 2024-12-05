@@ -34,15 +34,12 @@ public class InvertedIndex {
             List<String> pageContent = page.getPage().subList(2, page.getPage().size());
 
             for (String line : pageContent) {
-                String[] words = line.toLowerCase().split("\\s");
 
-                for (String word : words) {
+                invertedIndex.putIfAbsent(line, new HashSet<String>());
 
-                    if (!word.isEmpty()) {
-                        invertedIndex.computeIfAbsent(word, k -> new HashSet<>()).add(page.getUrl()+"*"+page.getTitle());
-                    }
+                Set<String> docSet = invertedIndex.get(line);
 
-                }
+                docSet.add(page.getUrl() + "*" + page.getTitle());
             }
 
         }

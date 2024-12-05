@@ -86,7 +86,9 @@ public class QueryHandler {
         for (String query : formattedSearchTerm) {
             query = query.toLowerCase();
             List<String> intermediate = new ArrayList<>();
-            intermediate.addAll(invertedIndex.getInvertedIndex().get(query));
+            if(invertedIndex.getInvertedIndex().containsKey(query)){
+                intermediate.addAll(invertedIndex.getInvertedIndex().get(query));
+            }
             results.add(intermediate);
         }
 
