@@ -1,5 +1,6 @@
 package searchengine;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -53,6 +54,25 @@ public class QueryHandler {
     }
 
     /**
+     * Formats the search results into a JSON-compatible structure
+     * @param results a non-formated list of searchresults
+     * @return a list of formatted search results
+     */
+
+    public List<String> formatSearch(List<String> results) {
+
+        List<String> formattedResults = new ArrayList<>();
+
+        for (String page : results) {
+            String[] result = page.split("\\*");
+            formattedResults.add(String.format("{\"url\": \"%s\", \"title\": \"%s\"}",
+                    result[0], result[1]));
+        }
+        return formattedResults;
+
+    }
+
+    /**
      * Finds the intersection of multiple result sets
      * @param results a List of List containing the file references 
      * @return a List of files that the input Lists have in common
@@ -86,7 +106,9 @@ public class QueryHandler {
         for (String query : formattedSearchTerm) {
             query = query.toLowerCase();
             List<String> intermediate = new ArrayList<>();
-            intermediate.addAll(invertedIndex.getInvertedIndex().get(query));
+            if(invertedIndex.getInvertedIndex().containsKey(query)){
+                intermediate.addAll(invertedIndex.getInvertedIndex().get(query));
+            }
             results.add(intermediate);
         }
 
