@@ -9,12 +9,12 @@ import java.util.Map.Entry;
 public class Ranker {
     private List<String> rankedResults;
     private InvertedIndex invertedIndex;
-    private SearchTermHandler searchTermHandler;
+    //private SearchTermHandler searchTermHandler;
 
     
-    public Ranker(String searchTerm, InvertedIndex invertedIndex) {
+    public Ranker(InvertedIndex invertedIndex) {
         rankedResults = new ArrayList<>();
-        searchTermHandler = new SearchTermHandler(searchTerm);
+        
         this.invertedIndex = invertedIndex;
     }
 
@@ -31,7 +31,7 @@ public class Ranker {
     }
 
     private Map<String, Double> createRankedMap(String searchTerm, Pages pages, List<String> listOfResults) {
-
+        SearchTermHandler searchTermHandler = new SearchTermHandler(searchTerm);
         Map<String, Double> rankedMap = new HashMap<>();
 
         if (!searchTerm.contains("OR")) {

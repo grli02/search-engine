@@ -4,8 +4,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -19,7 +17,7 @@ public class QueryHandlerTest {
         String testFileName = "data/test-file.txt";
 
         Pages pages = new Pages(testFileName);
-        queryHandler = new QueryHandler(new InvertedIndex(pages));
+        queryHandler = new QueryHandler(new InvertedIndex(pages), pages);
     }
 
     @Test

@@ -13,6 +13,7 @@ import java.util.stream.Collectors;
  */
 public class QueryHandler {
     private InvertedIndex invertedIndex;
+    private Pages pages;
     
     /**
      * Constructs a new instance of QueryHandler
@@ -20,8 +21,10 @@ public class QueryHandler {
      * @param filename the name of the file
      * @throws IOException IO Exception if an I/O error occors while reading the file
      */
-    public QueryHandler(InvertedIndex invertedIndex) {
+    public QueryHandler(InvertedIndex invertedIndex, Pages pages) {
         this.invertedIndex = invertedIndex;
+        this.pages = pages;
+
     }
 
     /**Retrieves a list of results for the given search term
@@ -49,6 +52,9 @@ public class QueryHandler {
         } else if(formattedOrSearchTerm.size() != 0){
             result = orHandler(formattedOrSearchTerm, result);
         }
+
+        Ranker ranker = new Ranker(invertedIndex);
+        result = ranker.rank(searchTerm, pages, result);
         
         return result; 
     }

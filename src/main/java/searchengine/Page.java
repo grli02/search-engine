@@ -15,7 +15,7 @@ public class Page {
     this.page = pageList;
     this.url = pageList.get(0).substring(6);
     this.title = pageList.get(1);
-    this.pageID = url+"*"+page;
+    this.pageID = url+"*"+title;
     this.wordCount = pageList.size()-2;
 
   }

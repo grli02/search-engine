@@ -22,6 +22,7 @@ public class WebServer {
 
   private QueryHandler queryHandler;
   HttpServer server;
+  private Pages pages;
 
   /**
    * Constructs a new instance of the webserver and sets up HTTP server contexts.
@@ -31,8 +32,8 @@ public class WebServer {
    * @throws IOException if an I/O error occurs while creating the server or while setting up the contexts
    */
   public WebServer(int port, String filename) throws IOException {
-
-    this.queryHandler = new QueryHandler(new InvertedIndex(new Pages(filename)));
+    this.pages = new Pages(filename);
+    this.queryHandler = new QueryHandler(new InvertedIndex(pages), pages);
     server = HttpServer.create(new InetSocketAddress(port), BACKLOG);
 
     server.createContext("/", io -> respond(io, 200, "text/html", getFile("web/index.html")));
