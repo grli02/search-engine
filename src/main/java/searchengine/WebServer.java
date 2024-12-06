@@ -57,7 +57,7 @@ public class WebServer {
  * 
  * @param io the HttpExchange object that represents the incoming HTTP request and response context.
  */
-  public void serverSearch(HttpExchange io) throws IOException{
+  private void serverSearch(HttpExchange io) throws IOException{
     String searchTerm = io.getRequestURI().getQuery().split("=")[1];
 
     List<String> result = queryHandler.listOfResults(searchTerm);
@@ -72,7 +72,7 @@ public class WebServer {
     * @param filename the name of the file to be read
     * @return byte array
     */
-  public byte[] getFile(String filename) {
+  private byte[] getFile(String filename) {
     try {
       return Files.readAllBytes(Paths.get(filename));
     } catch (IOException e) {
@@ -91,7 +91,7 @@ public class WebServer {
    * @param response the response body as a byte array
    */
 
-  public void respond(HttpExchange io, int code, String mime, byte[] response) {
+  private void respond(HttpExchange io, int code, String mime, byte[] response) {
     try {
       io.getResponseHeaders()
           .set("Content-Type", String.format("%s; charset=%s", mime, CHARSET.name()));

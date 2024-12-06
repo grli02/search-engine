@@ -4,14 +4,14 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.TestInstance.Lifecycle;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
+//import java.nio.file.Files;
+//import java.nio.file.Paths;
 import java.net.BindException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse.BodyHandlers;
-import java.nio.charset.StandardCharsets;
+//import java.nio.charset.StandardCharsets;
 import java.util.Random;
 
 import org.junit.jupiter.api.AfterAll;
@@ -60,7 +60,7 @@ public class WebServerTest {
                 httpGet(baseURL + "word4"));
     }
 
-    @Test
+    /* @Test
     void testGetFileValid() throws IOException {
         String filename = "testfile.txt";
         String content = "Test content for valid file";
@@ -72,15 +72,15 @@ public class WebServerTest {
         assertEquals(content, new String(fileContent, StandardCharsets.UTF_8), "The file content should match");
 
         Files.delete(Paths.get(filename));
-    }
+    } */
 
-    @Test
+    /* @Test
     void testGetFileInvalid() {
         byte[] fileContent = server.getFile("non_existing_file.txt");
 
         assertNotNull(fileContent, "The file content should not be null");
         assertEquals(0, fileContent.length, "The file content should be empty for an invalid file");
-    }
+    } */
 
 
     //Fra før
