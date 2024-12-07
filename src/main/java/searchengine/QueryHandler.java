@@ -1,28 +1,28 @@
 package searchengine;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * Handles queries against the inverted index to retrieve relevant search
- * results
+ * Manages search queries against an inverted index.
+ * <p>
+ * Handles searching, result ranking, and result formatting.
  * 
- * @version?
- * @author?
+ * @author Group 29
  */
 public class QueryHandler {
     private InvertedIndex invertedIndex;
     private Pages pages;
 
-    /**
-     * Constructs a new instance of QueryHandler
-     * 
-     * @param filename the name of the file
-     * @throws IOException IO Exception if an I/O error occors while reading the
-     *                     file
-     */
+   
+
+     /**
+      * Constructs a QueryHandler with an inverted index and pages.
+      *
+      * @param invertedIndex Index of search terms
+      * @param pages Collection of pages
+      */
     public QueryHandler(InvertedIndex invertedIndex, Pages pages) {
         this.invertedIndex = invertedIndex;
         this.pages = pages;
@@ -30,10 +30,10 @@ public class QueryHandler {
     }
 
     /**
-     * Retrieves a list of results for the given search term
+     * Retrieves a list of results for a given search term
      * 
      * @param searchTerm the term to search for
-     * @return a List of file references that match the search term
+     * @return a List of matching page references
      */
     public List<String> listOfResults(String searchTerm) {
         SearchTermHandler searchTermHandler = new SearchTermHandler(searchTerm);
@@ -65,7 +65,7 @@ public class QueryHandler {
     /**
      * Formats the search results into a JSON-compatible structure
      * 
-     * @param results a non-formated list of searchresults
+     * @param results a Unformatted search results
      * @return a list of formatted search results
      */
 
@@ -83,7 +83,7 @@ public class QueryHandler {
     }
 
     /**
-     * Finds the intersection of multiple result sets
+     * Finds common results across multiple search terms
      * 
      * @param results a List of List containing the file references
      * @return a List of files that the input Lists have in common
@@ -108,12 +108,13 @@ public class QueryHandler {
         return intermediateResult;
     }
 
-    /**
-     * Handles multi word search terms by splitting them
-     * 
-     * @param searchTerm the term to search for
-     * @return a List of a list that contains the results for a single term
-     */
+
+     /**
+      * Processes multi-word search terms.
+
+      * @param formattedSearchTerm Processed ssearch terms
+      * @return Results for each search term
+      */
     private List<List<String>> spaceHandler(List<String> formattedSearchTerm) {
         List<List<String>> results = new ArrayList<>();
 
@@ -129,13 +130,15 @@ public class QueryHandler {
         return results;
     }
 
-    /**
-     * Processes queries separated by "OR"
-     * 
-     * @param searchTerm the term to search for
-     * @return a combined List of results for all components of the query
-     */
+  
 
+     /**
+      * Handles search terms connected by "OR".
+      *
+      * @param formattedOrSearchTerm OR-seperated search terms
+      * @param result Initial results list
+      * @return Combined search results
+      */
     private List<String> orHandler(List<List<String>> formattedOrSearchTerm, List<String> result) {
         // List<String> orResults = new ArrayList<>();
 
