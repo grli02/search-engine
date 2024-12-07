@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -60,15 +61,28 @@ public class QueryHandlerTest {
     void testNoMatchQuery() {
         List<String> results = queryHandler.listOfResults("nonexistent");
 
-        assertNotNull(results, "Results should not be null");
         assertTrue(results.isEmpty(), "Results should be empty for 'nonexistent'");
     }
+
+    @Test
+    void testNoMatchMultiWordQuery() {
+        List<String> results = queryHandler.listOfResults("word1 nonexistent");
+
+        assertTrue(results.isEmpty(), "Results should be empty for 'word nonexistent'");
+        List<String> expectedComponents = Arrays.asList("word1", "nonexistent");
+        SearchTermHandler searchTermHandler = new SearchTermHandler("word1 nonexistent");
+        List<String> actualComponents = searchTermHandler.getFormattedSearchTerm();
+
+        assertEquals(expectedComponents, actualComponents, "Search term components should match the expected split");
+  
+    }
+
+
 
     @Test
     void testEmptyQuery() {
         List<String> results = queryHandler.listOfResults("");
 
-        assertNotNull(results, "Results should not be null");
         assertTrue(results.isEmpty(), "Results should be empty for an empty query");
     }
 }
