@@ -8,24 +8,25 @@ import java.util.Set;
 
 
 /**
- * Handles the logic behind the inverted index for more effecient searches
+ * Handles an inverted index for efficient searches.
  * <p>
- * Matches each unique word to the files that contain that specific word
+ * Maps unique words to the pages containing them.
  * 
- * @version?
- * @author?
+ * @author Group 29
  */
+
 public class InvertedIndex {
 
     private Map<String, Set<String>> invertedIndex;
 
-    /**
-     * Constructs a new instance of the inverted index by reading and processing the
-     * specified file
-     * 
-     * @param 
-     * 
-     */
+
+
+/**
+ * Constructs an inverted index from a collection  of pages.
+ * <p> Maps each line to a set of page URLs and titles.
+ * 
+ * @param pages A collection of pages to index 
+ */
     public InvertedIndex (Pages pages) {
         this.invertedIndex = new HashMap<>();
 
@@ -44,48 +45,14 @@ public class InvertedIndex {
 
         }
 
-        // List<String> lines = Files.readAllLines(Paths.get(filename));
-        // String currentPage = null;
-        // String currentTitle = null;
-        // int i = 0;
-
-        // for (String line : lines) {
-
-        // if (line.startsWith("*PAGE")) {
-        // if (lines.get(i + 1).startsWith("*PAGE") || lines.get(i +
-        // 2).startsWith("*PAGE")) {
-        // currentPage = null;
-        // currentTitle = null;
-
-        // } else {
-        // currentPage = line.substring(6).trim();
-        // currentTitle = lines.get(i + 1);
-        // }
-
-        // } else if (currentPage != null) {
-
-        // String[] words = line.toLowerCase().split("\\s");
-
-        // for (String word : words) {
-        // invertedIndex.putIfAbsent(word, new ArrayList<String>());
-
-        // List<String> docList = invertedIndex.get(word);
-
-        // if (!docList.contains(currentPage + "*" + currentTitle)) {
-        // docList.add(currentPage + "*" + currentTitle);
-        // }
-        // }
-        // }
-
-        // i++;
-        // }
+     
     }
 
     /**
      * Retrieves the inverted index
      * 
      * @return a map with unique words as keys and values are the documents that
-     *         contain the words
+     *         contain the words.
      */
 
     public Map<String, Set<String>> getInvertedIndex() {

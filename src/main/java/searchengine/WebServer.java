@@ -11,9 +11,9 @@ import java.util.List;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 /**
- * Handles server based logic
- * @version?
- * @author? 
+ * Handles a web web server for handling search requests and serving web resources
+ * 
+ * @author Group 29
  */
 
 public class WebServer {
@@ -25,11 +25,11 @@ public class WebServer {
   private Pages pages;
 
   /**
-   * Constructs a new instance of the webserver and sets up HTTP server contexts.
+   * Constructs a web server and initializes HTTP server contexts.
    * 
-   * @param port the port number where the server checks for incoming HTTP requests  
-   * @param filename the filename is used to initialize the Queryhandler
-   * @throws IOException if an I/O error occurs while creating the server or while setting up the contexts
+   * @param port Port number for incoming HTTP requests
+   * @param filename File used to initialize the queryHandler
+   * @throws IOException if server creation or context setup fails
    */
   public WebServer(int port, String filename) throws IOException {
     this.pages = new Pages(filename);
@@ -53,9 +53,11 @@ public class WebServer {
   }
 
 /**
+ * Processes search requests and returns formatted results
  * Handles the search requests sent to the server and responds with the formatted search results.
  * 
- * @param io the HttpExchange object that represents the incoming HTTP request and response context.
+ * @param io HTTP exchange representing the search request
+ * @throws IOException If search processing fails
  */
   private void serverSearch(HttpExchange io) throws IOException{
     String searchTerm = io.getRequestURI().getQuery().split("=")[1];
@@ -85,7 +87,7 @@ public class WebServer {
   /**
    * Sends a response in a HTTP format with a status code, MIME type and response body.
    * 
-   * @param io the HttpExchange object that represents the incoming HTTP request and response context.
+   * @param io HTTP exchange representing the search request
    * @param code the HTTP status code to include in the response.
    * @param mime the MIME type of the response content
    * @param response the response body as a byte array

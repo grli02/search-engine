@@ -6,18 +6,33 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
+/**
+ * Ranks search results using TF-IDF scoring.
+ * @author Group 29
+ */
 public class Ranker {
     private List<String> rankedResults;
     private InvertedIndex invertedIndex;
-    //private SearchTermHandler searchTermHandler;
 
-    
+    /**
+     * Constructs a Ranker with given inverted index
+     * 
+     * @param invertedIndex the inverted index to use for ranking
+     */
     public Ranker(InvertedIndex invertedIndex) {
         rankedResults = new ArrayList<>();
         
         this.invertedIndex = invertedIndex;
     }
 
+/**
+ * Ranks search results based on relevance to the search term
+ * 
+ * @param searchTerm Term to search for
+ * @param pages Collection of pages
+ * @param listOfResults Results to rank
+ * @return Ranked list of results
+ */
     public List<String> rank(String searchTerm, Pages pages, List<String> listOfResults) {
 
         Map<String, Double> rankedMap = createRankedMap(searchTerm, pages, listOfResults);
@@ -30,6 +45,15 @@ public class Ranker {
         return rankedResults;
     }
 
+
+
+/**
+ * Creates a ranked map of results with their relevance scores
+ * @param searchTerm Term to search for
+ * @param pages Collection of pages
+ * @param listOfResults Results to rank
+ * @return Map of results with their scores
+ */
     private Map<String, Double> createRankedMap(String searchTerm, Pages pages, List<String> listOfResults) {
         SearchTermHandler searchTermHandler = new SearchTermHandler(searchTerm);
         Map<String, Double> rankedMap = new HashMap<>();
@@ -62,6 +86,15 @@ public class Ranker {
         return rankedMap;
     }
 
+
+/**
+ * Calculates the relevance score for a specific result
+ * 
+ * @param pages Collection of pages
+ * @param searchTerm Term to search for
+ * @param result Specific result to score
+ * @return Calculated relevance score
+ */
     private Double calculateScore(Pages pages, List<String> searchTerms, String result){
         Double scoreSum = 0.0;
 
@@ -80,6 +113,13 @@ public class Ranker {
         return scoreSum;
     }
 
+
+/**
+ * Counts occurences of a term in a page
+ * @param term Term to count
+ * @param page Page to search
+ * @return Number of term occurences
+ */
     private int termCounter(String term, Page page) {
         int termCountPerPage = 0;
         for (String word : page.getPage()) {
@@ -90,18 +130,31 @@ public class Ranker {
         return termCountPerPage;
     }
 
-    // Term-frequency aka tf:
-    // number of times a term shows up in a document divided by the total amount of
-    // words
-    // tf = #searchterm/#terms
+
+    /**
+     * Calculates Term Frequency (TF)
+     * <p>
+     * Takes the number of times a term shows up in a document and divides it with the total amount of words in the page
+     * 
+     * 
+     * @param termCount Number of term occurrences
+     * @param wordCount Total number of words
+     * @return Term Frequency score
+     */
     private Double calculateTF(int termCount, int wordCount) {
         return (double) termCount / wordCount;
     }
 
-    // Inverse document frequency aka idf:
-    // number of pages in total divided by the number of pages where the searchterm
-    // is found
-    // idf = (number of pages) / (pages where searchterm is included)
+
+    /**
+     * Calculates the Inverse Document Frequency (IDF)
+     * <p>
+     * Takes the number of pages in total and divides it by the number of pages where the searchterm occur
+     * 
+     * @param totalPages Total number of pages
+     * @param pagesWithTerm Number of pages containing the term
+     * @return IDF score
+     */
     public Double calculateIDF(int totalPages, int pagesWithTerm) {
         return Math.log10(((double) totalPages / pagesWithTerm));
     }

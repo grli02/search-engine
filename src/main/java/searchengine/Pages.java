@@ -8,15 +8,22 @@ import java.util.List;
 import java.util.Collections;
 import java.io.IOException;
 
+/**
+ * Handles a collection of web pages loaded from a file 
+ * 
+ * @author Group 29
+ */
 public class Pages {
 
     private List<Page> pages;
     /**
+     * Constructs Pages by reading and parsing a file of page data 
+     * <p> 
+     * Extracts individual pages and stores them in order.
      * 
-     * @param filename
-     * @throws IOException
+     * @param filename Path to the file containing the file
+     * @throws IOException If there is an error reading the file
      */
-
     public Pages(String filename) throws IOException {
 
         this.pages = new ArrayList<>();
@@ -42,6 +49,11 @@ public class Pages {
         Collections.reverse(pages);
     }
 
+
+    /**
+     * Getter that returns the list of parsed pages.
+     * @return List of Page objects
+     */
     public List<Page> getPages() {
         return pages;
     }
