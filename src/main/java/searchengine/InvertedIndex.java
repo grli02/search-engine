@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-
 /**
  * Handles an inverted index for efficient searches.
  * <p>
@@ -19,15 +18,14 @@ public class InvertedIndex {
 
     private Map<String, Set<String>> invertedIndex;
 
-
-
-/**
- * Constructs an inverted index from a collection  of pages.
- * <p> Maps each line to a set of page URLs and titles.
- * 
- * @param pages A collection of pages to index 
- */
-    public InvertedIndex (Pages pages) {
+    /**
+     * Constructs an inverted index from a collection of pages.
+     * <p>
+     * Maps each line to a set of page URLs and titles.
+     * 
+     * @param pages A collection of pages to index
+     */
+    public InvertedIndex(Pages pages) {
         this.invertedIndex = new HashMap<>();
 
         for (Page page : pages.getPages()) {
@@ -45,7 +43,6 @@ public class InvertedIndex {
 
         }
 
-     
     }
 
     /**
@@ -59,4 +56,3 @@ public class InvertedIndex {
         return invertedIndex;
     }
 }
-

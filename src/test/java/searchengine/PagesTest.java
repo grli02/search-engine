@@ -11,14 +11,14 @@ public class PagesTest {
     private Pages pages;
 
     @Test
-    public void pagesSetUpTest() throws IOException{
+    public void pagesSetUpTest() throws IOException {
         pages = new Pages("data/test-file-errors.txt");
 
         assertEquals(pages.getPages().size(), 2);
     }
 
     @Test
-    public void invalidFilenameTest() throws IOException{
+    public void invalidFilenameTest() throws IOException {
         boolean thrown = false;
 
         try {

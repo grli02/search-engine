@@ -18,9 +18,10 @@ public class SearchTermHandler {
 
     /**
      * Constructs a SearchTermHandler and formats the searchterm
+     * 
      * @param searchTerm Search query to process
      */
-    public SearchTermHandler(String searchTerm){
+    public SearchTermHandler(String searchTerm) {
 
         formattedSearchTerm = new ArrayList<>();
         formattedORSearchTerm = new ArrayList<>();
@@ -31,30 +32,31 @@ public class SearchTermHandler {
 
     /**
      * Formats a non-OR search term
+     * 
      * @param searchTerm Search term to format
      */
-    private void format(String searchTerm){
-        if(!searchTerm.contains("OR")){
+    private void format(String searchTerm) {
+        if (!searchTerm.contains("OR")) {
             formattedSearchTerm = splitQuery(searchTerm.toLowerCase());
-        } 
+        }
     }
 
     /**
      * Formats an OR-bases search term.
+     * 
      * @param searchTerm Search term to format
      */
-    private void formatOR(String searchTerm){
-        if(searchTerm.contains("OR")){
+    private void formatOR(String searchTerm) {
+        if (searchTerm.contains("OR")) {
             List<String> orSearchTerms = new ArrayList<>();
 
             orSearchTerms = Arrays.asList(searchTerm.split(" OR "));
 
-            for(String term : orSearchTerms){
+            for (String term : orSearchTerms) {
                 formattedORSearchTerm.add(splitQuery(term.toLowerCase()));
             }
         }
     }
-
 
     /**
      * Splits a search term into individual terms
@@ -76,25 +78,22 @@ public class SearchTermHandler {
         return queries;
     }
 
-/**
- * Getter that returns formatted search terms for non-OR based queries.
- * 
- * @return List of formatted search terms
- */    
+    /**
+     * Getter that returns formatted search terms for non-OR based queries.
+     * 
+     * @return List of formatted search terms
+     */
 
     public List<String> getFormattedSearchTerm() {
         return formattedSearchTerm;
     }
 
-
-
-/**
- * Getter that returns formatted search terms for OR-based queries.
- * 
- * @return List of lists containing formatted OR search terms
- */
+    /**
+     * Getter that returns formatted search terms for OR-based queries.
+     * 
+     * @return List of lists containing formatted OR search terms
+     */
     public List<List<String>> getFormattedORSearchTerm() {
         return formattedORSearchTerm;
     }
 }
-

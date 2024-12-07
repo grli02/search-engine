@@ -18,7 +18,7 @@ public class RankerTest {
     private Pages pages;
 
     @BeforeEach
-    public void setUp() throws IOException{
+    public void setUp() throws IOException {
         String testFileName = "data/test-file.txt";
         pages = new Pages(testFileName);
         ranker = new Ranker(new InvertedIndex(pages));
@@ -35,12 +35,17 @@ public class RankerTest {
     }
 
     @Test
-    public void testTFIDFRanking(){
+    public void testTFIDFRanking() {
         String searchTerm = "word1 OR word3";
         List<String> listOfResults = queryHandler.listOfResults(searchTerm);
         List<String> rankedList = ranker.rank(searchTerm, pages, listOfResults);
-        List<String> expectedList = new ArrayList<>(){{add("http://page2.com*title2"); add("http://page1.com*title1");}};
+        List<String> expectedList = new ArrayList<>() {
+            {
+                add("http://page2.com*title2");
+                add("http://page1.com*title1");
+            }
+        };
 
         assertEquals(expectedList, rankedList);
-    }    
+    }
 }

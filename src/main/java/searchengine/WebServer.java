@@ -10,8 +10,10 @@ import java.util.List;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
+
 /**
- * Handles a web web server for handling search requests and serving web resources
+ * Handles a web web server for handling search requests and serving web
+ * resources
  * 
  * @author Group 29
  */
@@ -27,7 +29,7 @@ public class WebServer {
   /**
    * Constructs a web server and initializes HTTP server contexts.
    * 
-   * @param port Port number for incoming HTTP requests
+   * @param port     Port number for incoming HTTP requests
    * @param filename File used to initialize the queryHandler
    * @throws IOException if server creation or context setup fails
    */
@@ -52,14 +54,15 @@ public class WebServer {
     System.out.println("╰" + "─".repeat(msg.length()) + "╯");
   }
 
-/**
- * Processes search requests and returns formatted results
- * Handles the search requests sent to the server and responds with the formatted search results.
- * 
- * @param io HTTP exchange representing the search request
- * @throws IOException If search processing fails
- */
-  private void serverSearch(HttpExchange io) throws IOException{
+  /**
+   * Processes search requests and returns formatted results
+   * Handles the search requests sent to the server and responds with the
+   * formatted search results.
+   * 
+   * @param io HTTP exchange representing the search request
+   * @throws IOException If search processing fails
+   */
+  private void serverSearch(HttpExchange io) throws IOException {
     String searchTerm = io.getRequestURI().getQuery().split("=")[1];
 
     List<String> result = queryHandler.listOfResults(searchTerm);
@@ -69,11 +72,12 @@ public class WebServer {
     respond(io, 200, "application/json", bytes);
   }
 
-   /**
-    * Reads the contents of a file and returns it as a byte array
-    * @param filename the name of the file to be read
-    * @return byte array
-    */
+  /**
+   * Reads the contents of a file and returns it as a byte array
+   * 
+   * @param filename the name of the file to be read
+   * @return byte array
+   */
   private byte[] getFile(String filename) {
     try {
       return Files.readAllBytes(Paths.get(filename));
@@ -83,13 +87,13 @@ public class WebServer {
     }
   }
 
-
   /**
-   * Sends a response in a HTTP format with a status code, MIME type and response body.
+   * Sends a response in a HTTP format with a status code, MIME type and response
+   * body.
    * 
-   * @param io HTTP exchange representing the search request
-   * @param code the HTTP status code to include in the response.
-   * @param mime the MIME type of the response content
+   * @param io       HTTP exchange representing the search request
+   * @param code     the HTTP status code to include in the response.
+   * @param mime     the MIME type of the response content
    * @param response the response body as a byte array
    */
 

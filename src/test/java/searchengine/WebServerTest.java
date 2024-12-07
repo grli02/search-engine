@@ -4,14 +4,11 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.TestInstance.Lifecycle;
 
 import java.io.IOException;
-//import java.nio.file.Files;
-//import java.nio.file.Paths;
 import java.net.BindException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse.BodyHandlers;
-//import java.nio.charset.StandardCharsets;
 import java.util.Random;
 
 import org.junit.jupiter.api.AfterAll;
@@ -22,7 +19,7 @@ import org.junit.jupiter.api.TestInstance;
 @TestInstance(Lifecycle.PER_CLASS)
 public class WebServerTest {
     WebServer server = null;
-//Fra før
+
     @BeforeAll
     void setUp() {
         try {
@@ -44,8 +41,6 @@ public class WebServerTest {
         server = null;
     }
 
-//Skal ændres, virker forkert? fra før
-
     @Test
     void lookupWebServer() {
         String baseURL = String.format("http://localhost:%d/search?q=", server.server.getAddress().getPort());
@@ -60,30 +55,6 @@ public class WebServerTest {
                 httpGet(baseURL + "word4"));
     }
 
-    /* @Test
-    void testGetFileValid() throws IOException {
-        String filename = "testfile.txt";
-        String content = "Test content for valid file";
-        Files.write(Paths.get(filename), content.getBytes(StandardCharsets.UTF_8));
-
-        byte[] fileContent = server.getFile(filename);
-
-        assertNotNull(fileContent, "The file content should not be null");
-        assertEquals(content, new String(fileContent, StandardCharsets.UTF_8), "The file content should match");
-
-        Files.delete(Paths.get(filename));
-    } */
-
-    /* @Test
-    void testGetFileInvalid() {
-        byte[] fileContent = server.getFile("non_existing_file.txt");
-
-        assertNotNull(fileContent, "The file content should not be null");
-        assertEquals(0, fileContent.length, "The file content should be empty for an invalid file");
-    } */
-
-
-    //Fra før
     @Test
     public String httpGet(String url) {
         var uri = URI.create(url);

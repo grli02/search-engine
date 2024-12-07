@@ -18,7 +18,7 @@ public class Page {
 
   /**
    * Constructs a Page from a list of page data.
-   * <p> 
+   * <p>
    * Extracts URL, title, page ID, and word count.
    * 
    * @param pageList List containing page information
@@ -28,13 +28,14 @@ public class Page {
     this.page = pageList;
     this.url = pageList.get(0).substring(6);
     this.title = pageList.get(1);
-    this.pageID = url+"*"+title;
-    this.wordCount = pageList.size()-2;
+    this.pageID = url + "*" + title;
+    this.wordCount = pageList.size() - 2;
 
   }
 
   /**
    * Getter that returns the full page content.
+   * 
    * @return List of page content lines
    */
   public List<String> getPage() {
@@ -43,6 +44,7 @@ public class Page {
 
   /**
    * Getter that returns the page title.
+   * 
    * @return Page title as a string
    */
   public String getTitle() {
@@ -58,21 +60,20 @@ public class Page {
     return url;
   }
 
-
-
-/**
- * Getter that returns the page ID
- * @return Page ID combining URL and title as a string
- */
-  public String getPageID(){
+  /**
+   * Getter that returns the page ID
+   * 
+   * @return Page ID combining URL and title as a string
+   */
+  public String getPageID() {
     return pageID;
   }
 
-
-/**
- * Getter that returns the number of words in the page
- * @return Word count as an integer
- */
+  /**
+   * Getter that returns the number of words in the page
+   * 
+   * @return Word count as an integer
+   */
   public int getWordCount() {
     return wordCount;
   }

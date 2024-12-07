@@ -74,10 +74,8 @@ public class QueryHandlerTest {
         List<String> actualComponents = searchTermHandler.getFormattedSearchTerm();
 
         assertEquals(expectedComponents, actualComponents, "Search term components should match the expected split");
-  
+
     }
-
-
 
     @Test
     void testEmptyQuery() {

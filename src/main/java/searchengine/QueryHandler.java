@@ -15,14 +15,12 @@ public class QueryHandler {
     private InvertedIndex invertedIndex;
     private Pages pages;
 
-   
-
-     /**
-      * Constructs a QueryHandler with an inverted index and pages.
-      *
-      * @param invertedIndex Index of search terms
-      * @param pages Collection of pages
-      */
+    /**
+     * Constructs a QueryHandler with an inverted index and pages.
+     *
+     * @param invertedIndex Index of search terms
+     * @param pages         Collection of pages
+     */
     public QueryHandler(InvertedIndex invertedIndex, Pages pages) {
         this.invertedIndex = invertedIndex;
         this.pages = pages;
@@ -108,13 +106,12 @@ public class QueryHandler {
         return intermediateResult;
     }
 
-
-     /**
-      * Processes multi-word search terms.
-
-      * @param formattedSearchTerm Processed ssearch terms
-      * @return Results for each search term
-      */
+    /**
+     * Processes multi-word search terms.
+     * 
+     * @param formattedSearchTerm Processed ssearch terms
+     * @return Results for each search term
+     */
     private List<List<String>> spaceHandler(List<String> formattedSearchTerm) {
         List<List<String>> results = new ArrayList<>();
 
@@ -130,19 +127,14 @@ public class QueryHandler {
         return results;
     }
 
-  
-
-     /**
-      * Handles search terms connected by "OR".
-      *
-      * @param formattedOrSearchTerm OR-seperated search terms
-      * @param result Initial results list
-      * @return Combined search results
-      */
+    /**
+     * Handles search terms connected by "OR".
+     *
+     * @param formattedOrSearchTerm OR-seperated search terms
+     * @param result                Initial results list
+     * @return Combined search results
+     */
     private List<String> orHandler(List<List<String>> formattedOrSearchTerm, List<String> result) {
-        // List<String> orResults = new ArrayList<>();
-
-        // orResults = Arrays.asList(searchTerm.split(" OR "));
 
         List<List<String>> intermediateResults = new ArrayList<>();
 
